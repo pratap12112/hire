@@ -1,0 +1,4501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     {% load static %}
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceDInterview - Secure Online Assessments</title>
+
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- AOS (Animate On Scroll) Library for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        /* ==================== RESET & BASE STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfdff;
+            overflow-x: hidden;
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+        }
+        
+        /* ==================== TYPOGRAPHY ==================== */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* ==================== LAYOUT CONTAINERS ==================== */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        
+        /* ==================== HEADER & NAVIGATION ==================== */
+        .site-header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .site-nav {
+            width: 100%;
+            padding: 0.5rem 1rem;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .site-logo {
+            font-size: 1.875rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            margin-right: 0.5rem;
+        }
+        
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            color: #4b5563;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #4f46e5;
+        }
+        
+        .nav-link-underline {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0.125rem;
+            background: linear-gradient(to right, #9333ea, #4f46e5);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover .nav-link-underline {
+            width: 100%;
+        }
+        
+        .nav-actions {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .btn-support {
+            background-color: #ffffff;
+            color: #9333ea;
+            font-weight: 600;
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            border: 2px solid #e9d5ff;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-support:hover {
+            background-color: #faf5ff;
+            border-color: #d8b4fe;
+        }
+        
+        .btn-login {
+            background: linear-gradient(to right, #9333ea, #4f46e5);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+        
+        .btn-login:hover {
+            background: linear-gradient(to right, #7e22ce, #4338ca);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-0.125rem);
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            color: #4b5563;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+        
+        .menu-icon {
+            width: 2rem;
+            height: 2rem;
+        }
+        
+        .mobile-menu {
+            display: none;
+            margin-top: 1rem;
+            padding-bottom: 1rem;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 1rem;
+        }
+        
+        .mobile-menu.active {
+            display: block;
+        }
+        
+        .mobile-menu-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .mobile-nav-link {
+            color: #4b5563;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            display: block;
+        }
+        
+        .mobile-nav-link:hover {
+            color: #4f46e5;
+        }
+        
+        .mobile-actions {
+            padding-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        /* ==================== HERO SECTION ==================== */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: #ffffff;
+            padding: 1rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .hero-heading {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtext {
+            color: #f3e8ff;
+        }
+        
+        .hero-text {
+            font-size: 1rem;
+            color: #e9d5ff;
+            margin-bottom: 1.5rem;
+            line-height: 1.75;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        
+        .btn-explore {
+            background-color: #ffffff;
+            color: #9333ea;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+        
+        .btn-explore:hover {
+            background-color: #f3f4f6;
+            transform: scale(1.05);
+        }
+        
+        .btn-demo {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+        
+        .btn-demo:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .btn-icon {
+            width: 1rem;
+            height: 1rem;
+            margin-left: 0.5rem;
+        }
+        
+        .hero-visual {
+            position: relative;
+            margin-top: 2rem;
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        } 
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .detection-panel {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .detection-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .status-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #4ade80;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .status-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #ffffff;
+        }
+        
+        .status-text-primary {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .status-text-secondary {
+            color: #e9d5ff;
+            font-size: 0.75rem;
+        }
+        
+        .progress-bar-bg {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 9999px;
+            height: 0.5rem;
+        }
+        
+        .progress-bar-fill {
+            background-color: #4ade80;
+            height: 0.5rem;
+            border-radius: 9999px;
+            width: 95%;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            text-align: center;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: #e9d5ff;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .stats-container {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stats-grid-main {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 1rem;
+            text-align: center;
+            color: #ffffff;
+        }
+        
+        .stat-item-main {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-item-label {
+            color: #e9d5ff;
+            font-size: 0.75rem;
+        }
+        
+        /* ==================== SECTIONS ==================== */
+        .section {
+            padding: 3rem 0;
+        }
+        
+        .section-bg-white {
+            background-color: #ffffff;
+        }
+        
+        .section-bg-gray {
+            background: linear-gradient(to bottom, #f9fafb, #ffffff);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+        
+        .section-subtitle {
+            color: #4b5563;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* ==================== FEATURES ==================== */
+        .feature-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: stretch;
+            margin-bottom: 4rem;
+        }
+        
+        .feature-visual {
+            position: relative;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            min-height: 280px;
+        }
+        
+        .feature-glow {
+            position: absolute;
+            inset: -1rem;
+            border-radius: 1.5rem;
+            opacity: 0.2;
+            filter: blur(2rem);
+        }
+        
+        .feature-glow-purple {
+            background: linear-gradient(to right, #c084fc, #f9a8d4);
+        }
+        
+        .feature-glow-cyan {
+            background: linear-gradient(to right, #22d3ee, #3b82f6);
+        }
+        
+        .feature-glow-orange {
+            background: linear-gradient(to right, #fb923c, #ef4444);
+        }
+        
+        .feature-card-visual {
+            position: relative;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .feature-card-purple {
+            background: linear-gradient(to bottom right, #8b5cf6, #4f46e5);
+        }
+        
+        .feature-card-cyan {
+            background: linear-gradient(to bottom right, #06b6d4, #2563eb);
+        }
+        
+        .feature-card-orange {
+            background: linear-gradient(to bottom right, #f97316, #dc2626);
+        }
+        
+        .feature-card-inner {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            width: 6rem;
+            height: 6rem;
+            margin: 0 auto 1rem;
+            color: #ffffff;
+        }
+        
+        .feature-badges {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            color: #ffffff;
+            text-align: center;
+            margin-top: 0.75rem;
+        }
+        
+        .feature-badge {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            min-height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .feature-badge-text {
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+        
+        .feature-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 280px;
+            padding: 1rem 0;
+        }
+        
+        .feature-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+        
+        .tag-purple {
+            background-color: #f3e8ff;
+            color: #9333ea;
+        }
+        
+        .tag-cyan {
+            background-color: #cffafe;
+            color: #0891b2;
+        }
+        
+        .tag-orange {
+            background-color: #ffedd5;
+            color: #ea580c;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #1f2937;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .feature-description {
+            color: #4b5563;
+            font-size: 0.875rem;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .feature-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.25rem 0;
+        }
+        
+        .check-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+        
+        .check-icon-green {
+            color: #10b981;
+        }
+        
+        .check-icon-blue {
+            color: #3b82f6;
+        }
+        
+        .check-icon-orange {
+            color: #f97316;
+        }
+        
+        .feature-list-text {
+            color: #374151;
+        }
+        
+        /* AI Tool Detected Alert Card */
+        .ai-tool-alert {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: #ffffff;
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            max-width: 280px;
+            z-index: 10;
+            animation: alertPulse 2s ease-in-out infinite;
+        }
+        
+        .ai-tool-alert-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .ai-tool-alert-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .ai-tool-alert-icon svg {
+            width: 0.875rem;
+            height: 0.875rem;
+            color: #ffffff;
+        }
+        
+        .ai-tool-alert-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #111827;
+            margin: 0;
+        }
+        
+        .ai-tool-alert-message {
+            font-size: 0.75rem;
+            color: #6b7280;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .ai-tool-alert-connector {
+            position: absolute;
+            bottom: -15px;
+            left: 20px;
+            width: 2px;
+            height: 30px;
+            background: repeating-linear-gradient(
+                to bottom,
+                #d1d5db 0px,
+                #d1d5db 4px,
+                transparent 4px,
+                transparent 8px
+            );
+            transform: rotate(-15deg);
+        }
+        
+        @keyframes alertPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -2px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        /* Real-time Proctoring Window */
+        .realtime-proctoring-window {
+            position: relative;
+            background: #1a1a1a;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 2px solid #374151;
+            width: 100%;
+            min-height: 280px;
+            overflow: hidden;
+        }
+
+        .window-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #2d2d2d;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .window-title {
+            color: #ffffff;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .window-control {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .control-close { background: #ff5f57; }
+        .control-minimize { background: #ffbd2e; }
+        .control-maximize { background: #28ca42; }
+
+        .proctoring-content {
+            background: #0f0f0f;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            min-height: 200px;
+            position: relative;
+        }
+
+        .proctoring-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        .status-text {
+            color: #10b981;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .detection-log {
+            background: #0f172a;
+            border-radius: 0.375rem;
+            padding: 0.75rem;
+            height: 120px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detection-log.show-ai-detected .carousel-container {
+            display: none !important;
+        }
+
+        .detection-log.show-ai-detected .ai-detected-message {
+            display: block !important;
+        }
+
+        .carousel-container {
+            position: relative;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.4;
+            transform: scale(0.8);
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .carousel-item.center {
+            opacity: 1;
+            transform: scale(1.2);
+            color: #00aaff;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 170, 255, 0.3);
+        }
+
+        .carousel-item.above {
+            transform: translateY(-30px) scale(0.9);
+            opacity: 0.6;
+            color: #94a3b8;
+        }
+
+        .carousel-item.below {
+            transform: translateY(30px) scale(0.9);
+            opacity: 0.6;
+            color: #94a3b8;
+        }
+
+        .carousel-item.hidden {
+            opacity: 0;
+            transform: translateY(60px) scale(0.7);
+        }
+
+        .ai-detected-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ef4444;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: center;
+            animation: blinkRed 1s infinite;
+            text-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+            z-index: 10;
+            width: 100%;
+        }
+
+        @keyframes blinkRed {
+            0%, 50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            25%, 75% {
+                opacity: 0.7;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .ai-tool-alert {
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+
+        .ai-tool-alert.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* ==================== VIDEO SHOWCASE ==================== */
+        .video-section {
+            padding: 3rem 0;
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-section-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.05;
+        }
+        
+        .video-section-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: repeating-linear-gradient(90deg, #667eea 0px, #667eea 1px, transparent 1px, transparent 50px), repeating-linear-gradient(0deg, #667eea 0px, #667eea 1px, transparent 1px, transparent 50px);
+        }
+        
+        .video-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: linear-gradient(to right, #f3e8ff, #e0e7ff);
+            border-radius: 9999px;
+            margin-bottom: 0.75rem;
+        }
+        
+        .video-badge-text {
+            color: #9333ea;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: stretch;
+            max-width: 80rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .video-side-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+        
+        .video-feature-card {
+            position: relative;
+            min-height: 150px;
+            height: auto;
+            display: flex;
+            align-items: stretch;
+        }
+        
+        .video-feature-glow {
+            position: absolute;
+            inset: -0.5rem;
+            border-radius: 0.75rem;
+            opacity: 0;
+            filter: blur(20px);
+            transition: opacity 0.3s;
+        }
+        
+        .video-feature-card:hover .video-feature-glow {
+            opacity: 0.2;
+        }
+        
+        .video-feature-glow-purple {
+            background: linear-gradient(to right, #9333ea, #ec4899);
+        }
+        
+        .video-feature-glow-cyan {
+            background: linear-gradient(to right, #0891b2, #2563eb);
+        }
+        
+        .video-feature-glow-orange {
+            background: linear-gradient(to right, #ea580c, #dc2626);
+        }
+        
+        .video-feature-glow-green {
+            background: linear-gradient(to right, #059669, #10b981);
+        }
+        
+        .video-feature-content {
+            position: relative;
+            background-color: #ffffff;
+            border: 2px solid;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            transform: translateY(0);
+            height: 100%;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .video-feature-content-purple {
+            border-color: #f3e8ff;
+        }
+        
+        .video-feature-content-cyan {
+            border-color: #cffafe;
+        }
+        
+        .video-feature-content-orange {
+            border-color: #ffedd5;
+        }
+        
+        .video-feature-content-green {
+            border-color: #d1fae5;
+        }
+        
+        .video-feature-card:hover .video-feature-content {
+            transform: translateY(-0.25rem);
+        }
+        
+        .video-feature-card:hover .video-feature-content-purple {
+            border-color: #d8b4fe;
+        }
+        
+        .video-feature-card:hover .video-feature-content-cyan {
+            border-color: #67e8f9;
+        }
+        
+        .video-feature-card:hover .video-feature-content-orange {
+            border-color: #fdba74;
+        }
+        
+        .video-feature-card:hover .video-feature-content-green {
+            border-color: #6ee7b7;
+        }
+        
+        .video-feature-icon-wrapper {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .video-feature-icon-purple {
+            background: linear-gradient(to bottom right, #8b5cf6, #4f46e5);
+        }
+        
+        .video-feature-icon-cyan {
+            background: linear-gradient(to bottom right, #06b6d4, #3b82f6);
+        }
+        
+        .video-feature-icon-orange {
+            background: linear-gradient(to bottom right, #f97316, #dc2626);
+        }
+        
+        .video-feature-icon-green {
+            background: linear-gradient(to bottom right, #10b981, #059669);
+        }
+        
+        .video-feature-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #ffffff;
+        }
+        
+        .video-feature-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .video-feature-desc {
+            color: #4b5563;
+            font-size: 0.875rem;
+            line-height: 1.75;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .video-main-container {
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .video-main-glow {
+            position: absolute;
+            inset: -1rem;
+            background: linear-gradient(to right, #9333ea, #4f46e5, #0891b2);
+            border-radius: 1.5rem;
+            opacity: 0.3;
+            filter: blur(2rem);
+            transition: opacity 0.5s;
+        }
+        
+        .video-main-container:hover .video-main-glow {
+            opacity: 0.4;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            background: linear-gradient(to bottom right, #111827, #1f2937);
+            border-radius: 1.5rem;
+            padding: 0.75rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .video-inner {
+            position: relative;
+            /* padding-bottom: 30%; */
+            border-radius: 1rem;
+            overflow: hidden;
+            background-color: #000000;
+        }
+        
+        .video-element {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom right, #581c87, #4338ca);
+        }
+        
+        .video-placeholder-content {
+            text-align: center;
+        }
+        
+        .play-button {
+            width: 6rem;
+            height: 6rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            margin-left: auto;
+            margin-right: auto;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .play-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .play-icon {
+            width: 3rem;
+            height: 3rem;
+            color: #ffffff;
+            margin-left: 0.25rem;
+        }
+        
+        .video-placeholder-title {
+            color: #ffffff;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        
+        .video-placeholder-subtitle {
+            color: #e9d5ff;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        
+        .video-info-bar {
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: linear-gradient(to right, rgba(147, 51, 234, 0.1), rgba(79, 70, 229, 0.1));
+            border-radius: 0.75rem;
+        }
+        
+        .video-info-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .video-info-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(to bottom right, #ef4444, #ec4899);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-info-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #ffffff;
+        }
+        
+        .video-info-title {
+            font-weight: 700;
+            color: #6b7280;
+        }
+        
+        .video-info-subtitle {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .video-info-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .video-badge-small {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .video-badge-green {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+        
+        .video-badge-blue {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .floating-badge {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            transition: transform 0.3s;
+            display: none;
+        }
+        
+        .floating-badge-left {
+            bottom: 0.8rem;
+            left: -1.5rem;
+            transform: rotate(3deg);
+        }
+        
+        .floating-badge-right {
+            top: 0.3rem;
+            right: -1.5rem;
+            transform: rotate(-3deg);
+        }
+        
+        .floating-badge:hover {
+            transform: rotate(0deg);
+        }
+        
+        .floating-badge-content {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .floating-badge-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .floating-badge-icon-green {
+            background-color: #d1fae5;
+        }
+        
+        .floating-badge-icon-purple {
+            background-color: #f3e8ff;
+        }
+        
+        .floating-badge-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        
+        .floating-badge-icon-green svg {
+            color: #059669;
+        }
+        
+        .floating-badge-icon-purple svg {
+            color: #9333ea;
+        }
+        
+        .floating-badge-text {
+            font-weight: 700;
+            color: #1f2937;
+            font-size: 0.875rem;
+        }
+        
+        /* ==================== TABS ==================== */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tab-button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.875rem;
+        }
+        
+        .tab-button-inactive {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+        
+        .tab-button-inactive:hover {
+            background-color: #d1d5db;
+        }
+        
+        .tab-button-active {
+            background: linear-gradient(to right, #9333ea, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-0.25rem);
+        }
+        
+        .tab-button-active:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .tabs-content {
+            max-width: 64rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-panel {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 2.5rem 4rem;
+        }
+        
+        .tab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .tab-number {
+            font-size: 3.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .tab-number-purple { color: #9333ea; }
+        .tab-number-cyan { color: #0891b2; }
+        .tab-number-orange { color: #ea580c; }
+        .tab-number-green { color: #059669; }
+        
+        .tab-heading {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+        }
+        
+        .tab-description {
+            color: #4b5563;
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.75;
+        }
+        
+        .tab-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .tab-list-item {
+            display: flex;
+            align-items: center;
+            color: #374151;
+        }
+        
+        .tab-list-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-right: 0.75rem;
+        }
+        
+        .tab-list-icon-cyan { color: #06b6d4; }
+        
+        .tab-visual {
+            position: relative;
+        }
+        
+        .tab-card-wrapper {
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: transform 0.3s;
+        }
+        
+        .tab-card-wrapper-purple {
+            background: linear-gradient(to bottom right, #f3e8ff, #e0e7ff);
+            transform: rotate(3deg);
+        }
+        
+        .tab-card-wrapper-cyan {
+            background: linear-gradient(to bottom right, #cffafe, #dbeafe);
+            transform: rotate(-3deg);
+        }
+        
+        .tab-card-wrapper-orange {
+            background: linear-gradient(to bottom right, #ffedd5, #fee2e2);
+            transform: rotate(3deg);
+        }
+        
+        .tab-card-wrapper-green {
+            background: linear-gradient(to bottom right, #d1fae5, #d1fae5);
+            transform: rotate(-3deg);
+        }
+        
+        .tab-card-wrapper:hover {
+            transform: rotate(0deg);
+        }
+        
+        .tab-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .tab-card-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4b5563;
+        }
+        
+        .tab-card-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .tab-card-badge-green {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+        
+        .tab-card-badge-cyan {
+            background-color: #cffafe;
+            color: #0891b2;
+        }
+        
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .question-item {
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            border-left: 4px solid;
+        }
+        
+        .question-item-purple {
+            background-color: #faf5ff;
+            border-color: #8b5cf6;
+        }
+        
+        .question-item-blue {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        
+        .question-item-indigo {
+            background-color: #eef2ff;
+            border-color: #4f46e5;
+        }
+        
+        .question-item-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .question-item-count {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        .email-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .email-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #06b6d4;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        
+        .email-title {
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .email-subtitle {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        .email-body {
+            background-color: #f9fafb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+        
+        .email-body p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .access-code-box {
+            background-color: #cffafe;
+            border-left: 4px solid #06b6d4;
+            padding: 0.75rem;
+            margin: 0.75rem 0;
+        }
+        
+        .access-code-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #155e75;
+        }
+        
+        .access-code {
+            font-family: 'Courier New', monospace;
+            color: #164e63;
+            font-weight: 700;
+        }
+        
+        .email-button {
+            width: 100%;
+            background-color: #06b6d4;
+            color: #ffffff;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .monitoring-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .monitoring-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4b5563;
+        }
+        
+        .monitoring-status {
+            display: flex;
+            align-items: center;
+            color: #ef4444;
+        }
+        
+        .status-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            background-color: #ef4444;
+            border-radius: 9999px;
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            margin-right: 0.5rem;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .video-feed {
+            background-color: #111827;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-feed-content {
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .video-feed-icon {
+            width: 4rem;
+            height: 4rem;
+            margin: 0 auto 0.5rem;
+        }
+        
+        .video-feed-text {
+            font-size: 0.75rem;
+        }
+        
+        .monitoring-badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            font-size: 0.75rem;
+        }
+        
+        .monitoring-badge {
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .monitoring-badge-green {
+            background-color: #f0fdf4;
+            color: #15803d;
+        }
+        
+        .monitoring-badge-yellow {
+            background-color: #fefce8;
+            color: #a16207;
+        }
+        
+        .report-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .score-label {
+            color: #4b5563;
+        }
+        
+        .score-value {
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .score-bar-bg {
+            width: 100%;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 0.5rem;
+        }
+        
+        .score-bar-fill {
+            height: 0.5rem;
+            border-radius: 9999px;
+        }
+        
+        .score-bar-green {
+            background-color: #10b981;
+            width: 92%;
+        }
+        
+        .score-bar-blue {
+            background-color: #3b82f6;
+            width: 98%;
+        }
+        
+        .verification-box {
+            background-color: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+        }
+        
+        .verification-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #15803d;
+            margin-bottom: 0.25rem;
+        }
+        
+        .verification-text {
+            font-size: 0.75rem;
+            color: #16a34a;
+        }
+        
+        /* ==================== ACCORDION ==================== */
+        .accordion-list {
+            max-width: 64rem;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .accordion-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            width: 100%;
+            padding: 1.5rem 2rem;
+            text-align: left;
+            background-color: #ffffff;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .accordion-header:hover {
+            background-color: #f9fafb;
+        }
+        
+        .accordion-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .accordion-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #4b5563;
+            transition: transform 0.3s;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            background-color: #f9fafb;
+        }
+        
+        .accordion-content.active {
+            max-height: 500px;
+            padding: 0 2rem 1.5rem;
+        }
+        
+        .accordion-content-inner {
+            padding-top: 0;
+        }
+        
+        .accordion-text {
+            color: #4b5563;
+            font-size: 1.125rem;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+        
+        .accordion-list-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            color: #374151;
+        }
+        
+        .accordion-list-item {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .accordion-checkmark {
+            margin-right: 0.5rem;
+        }
+        
+        .accordion-checkmark-purple { color: #9333ea; }
+        .accordion-checkmark-cyan { color: #0891b2; }
+        .accordion-checkmark-orange { color: #ea580c; }
+        .accordion-checkmark-green { color: #059669; }
+        
+        /* ==================== ABOUT SECTION ==================== */
+        .about-section {
+            padding: 4rem 0;
+            position: relative;
+            background: linear-gradient(to bottom right, #312e81, #581c87, #831843);
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .about-section-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+        }
+        
+        .about-section-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, white 2px, transparent 2px);
+            background-size: 50px 50px;
+        }
+        
+        .about-content {
+            max-width: 64rem;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .about-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .about-divider {
+            width: 6rem;
+            height: 0.25rem;
+            background: linear-gradient(to right, #f9a8d4, #c084fc);
+            margin: 0 auto 1.5rem;
+        }
+        
+        .about-description {
+            font-size: 1.125rem;
+            color: #e9d5ff;
+            line-height: 1.75;
+        }
+        
+        .about-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .about-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border-radius: 1rem;
+            transform: scale(1);
+            transition: transform 0.3s;
+        }
+        
+        .about-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .about-card-icon {
+            font-size: 2.25rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .about-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .about-card-text {
+            color: #e9d5ff;
+        }
+        
+        .about-cta {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .about-cta-text {
+            font-size: 1.125rem;
+            color: #e9d5ff;
+            line-height: 1.75;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .about-cta-button-wrapper {
+            text-align: center;
+        }
+        
+        .about-cta-button {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #9333ea;
+            font-weight: 700;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .about-cta-button:hover {
+            background-color: #faf5ff;
+            transform: scale(1.05);
+        }
+        
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials-section {
+            padding: 6rem 0;
+            background-color: #f9fafb;
+        }
+        
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .testimonials-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonials-subtitle {
+            color: #4b5563;
+            font-size: 1.25rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .testimonials-container {
+            max-width: 64rem;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+        
+        .testimonial-wrapper {
+            overflow: hidden;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        
+        .testimonial-slider::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .testimonial-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            padding: 0 1rem;
+        }
+        
+        .testimonial-card {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 2.5rem 3rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-avatar {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        
+        .testimonial-avatar-purple {
+            background: linear-gradient(to bottom right, #8b5cf6, #4f46e5);
+        }
+        
+        .testimonial-avatar-cyan {
+            background: linear-gradient(to bottom right, #06b6d4, #3b82f6);
+        }
+        
+        .testimonial-avatar-orange {
+            background: linear-gradient(to bottom right, #f97316, #dc2626);
+        }
+        
+        .testimonial-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #1f2937;
+        }
+        
+        .testimonial-role {
+            color: #4b5563;
+        }
+        
+        .testimonial-rating {
+            display: flex;
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-text {
+            color: #4b5563;
+            font-size: 1.125rem;
+            line-height: 1.75;
+            font-style: italic;
+        }
+        
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .testimonial-nav-button {
+            background: linear-gradient(to right, #9333ea, #4f46e5);
+            color: #ffffff;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .testimonial-nav-button:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .testimonial-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 9999px;
+            cursor: pointer;
+        }
+        
+        .testimonial-dot-active {
+            background-color: #9333ea;
+        }
+        
+        .testimonial-dot-inactive {
+            background-color: #d1d5db;
+        }
+        
+        /* ==================== CTA SECTION ==================== */
+        .cta-section {
+            padding: 3rem 0;
+            background: linear-gradient(to right, #9333ea, #4f46e5, #0891b2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+        }
+        
+        .cta-section-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="2" fill="white"/></pattern></defs><rect width="60" height="60" fill="url(%23p)"/></svg>');
+        }
+        
+        .cta-content {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .cta-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+        }
+        
+        .cta-text {
+            font-size: 1rem;
+            color: #e9d5ff;
+            margin-bottom: 1.5rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .btn-cta-primary {
+            background-color: #ffffff;
+            color: #9333ea;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+        
+        .btn-cta-primary:hover {
+            background-color: #f3f4f6;
+            transform: scale(1.05);
+        }
+        
+        .btn-cta-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            font-size: 0.875rem;
+        }
+        
+        .btn-cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .btn-icon-small {
+            width: 0.75rem;
+            height: 0.75rem;
+            margin-left: 0.25rem;
+        }
+        
+        /* ==================== FOOTER ==================== */
+        .site-footer {
+            background-color: #111827;
+            color: #ffffff;
+        }
+        
+        .footer-main {
+            padding: 3rem 0;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .footer-company {
+            grid-column: span 1;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: #9333ea;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+        }
+        
+        .footer-logo-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #ffffff;
+        }
+        
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .footer-description {
+            color: #9ca3af;
+            margin-bottom: 1.5rem;
+            line-height: 1.75;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #1f2937;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-link:hover {
+            background-color: #9333ea;
+        }
+        
+        .social-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: currentColor;
+        }
+        
+        .footer-section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .footer-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: #ffffff;
+        }
+        
+        .footer-newsletter {
+            border-top: 1px solid #1f2937;
+            margin-top: 2rem;
+            padding-top: 2rem;
+        }
+        
+        .newsletter-content {
+            max-width: 28rem;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+        
+        .newsletter-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .newsletter-text {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 0.5rem 0 0 0.5rem;
+            color: #ffffff;
+            outline: none;
+        }
+        
+        .newsletter-input:focus {
+            border-color: #9333ea;
+        }
+        
+        .newsletter-button {
+            padding: 0.5rem 1.5rem;
+            background-color: #9333ea;
+            color: #ffffff;
+            border-radius: 0 0.5rem 0.5rem 0;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-button:hover {
+            background-color: #7e22ce;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #1f2937;
+        }
+        
+        .footer-bottom-content {
+            padding: 1.5rem 0;
+        }
+        
+        .footer-bottom-inner {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .footer-copyright {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+        
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .footer-bottom-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-bottom-link:hover {
+            color: #ffffff;
+        }
+        
+        .footer-credits {
+            margin-top: 1rem;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+        
+        /* ==================== COOKIE BANNER ==================== */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1f2937;
+            color: #ffffff;
+            padding: 1.25rem;
+            box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            transform: translateY(100%);
+            transition: transform 0.5s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+        
+        .cookie-text {
+            color: #d1d5db;
+            margin-bottom: 0;
+        }
+        
+        .cookie-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-cookie-accept {
+            background-color: #4f46e5;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-cookie-accept:hover {
+            background-color: #4338ca;
+        }
+        
+        .btn-cookie-decline {
+            background-color: #374151;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-cookie-decline:hover {
+            background-color: #4b5563;
+        }
+        
+        /* ==================== UTILITIES ==================== */
+        .hidden {
+            display: none;
+        }
+        
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (min-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .hero-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-heading {
+                font-size: 3.75rem;
+            }
+            
+            .hero-text {
+                font-size: 1.125rem;
+            }
+            
+            .hero-visual {
+                margin-top: 0;
+            }
+            
+            .stats-grid-main {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section-title {
+                font-size: 2.25rem;
+            }
+            
+            .feature-row {
+                grid-template-columns: repeat(2, 1fr);
+                align-items: stretch;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr 2fr 1fr;
+                align-items: stretch;
+                justify-items: center;
+            }
+            
+            .video-side-content:first-child {
+                grid-column: 1;
+                justify-self: end;
+            }
+            
+            .video-main-container {
+                grid-column: 2;
+                width: 100%;
+                max-width: 600px;
+            }
+            
+            .video-side-content:last-child {
+                grid-column: 3;
+                justify-self: start;
+            }
+            
+            .tab-panel {
+                padding: 2.5rem 4rem;
+            }
+            
+            .tab-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-cards {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .about-title {
+                font-size: 3rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-company {
+                grid-column: span 2;
+            }
+            
+            .footer-bottom-inner {
+                flex-direction: row;
+            }
+            
+            .cookie-banner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            
+            .cta-title {
+                font-size: 2.25rem;
+            }
+            
+            .cta-text {
+                font-size: 1rem;
+            }
+            
+            .floating-badge {
+                display: block;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .desktop-nav {
+                display: flex;
+            }
+            
+            .nav-actions {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .stats-grid-main {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-company {
+                grid-column: span 2;
+            }
+            
+            /* AI Tool Alert Responsive */
+            .ai-tool-alert {
+                top: -15px;
+                right: -15px;
+                max-width: 250px;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .ai-tool-alert {
+                position: relative;
+                top: auto;
+                right: auto;
+                margin: 1rem auto 0;
+                max-width: 100%;
+                animation: none;
+            }
+            
+            .ai-tool-alert-connector {
+                display: none;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .section-title {
+                font-size: 2.25rem;
+            }
+            
+            .testimonials-title {
+                font-size: 3.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="site-header">
+        <nav class="site-nav">
+            <div class="nav-container">
+                <a href="#" class="site-logo gradient-text">
+                    <svg class="logo-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                FaceDInterview
+            </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="desktop-nav">
+                    <a href="#features" class="nav-link">
+                        Features
+                        <span class="nav-link-underline"></span>
+                    </a>
+                    <a href="#how-it-works" class="nav-link">
+                        How It Works
+                        <span class="nav-link-underline"></span>
+                    </a>
+                    <a href="#about" class="nav-link">
+                        About
+                        <span class="nav-link-underline"></span>
+                    </a>
+            </div>
+                
+                <!-- Action Buttons -->
+                <div class="nav-actions">
+                    <a href="{% url 'support_login' %}" class="btn-support">Support</a>
+                    <a href="register" class="btn-login">
+                        Login
+                    </a>
+            </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="menu-icon">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu">
+                <div class="mobile-menu-content">
+                    <a href="#features" class="mobile-nav-link">Features</a>
+                    <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+                    <a href="#about" class="mobile-nav-link">About</a>
+                    <div class="mobile-actions">
+                        <a href="{% url 'support_login' %}" class="btn-support">
+                            Support
+                        </a>
+                        <a href="register" class="btn-login">
+                            Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div id="particles-js"></div>
+            <div class="container hero-content">
+                <div class="hero-grid">
+                    <div data-aos="fade-right">
+                        <h1 class="hero-heading">
+                            <span>Authentic Talent,</span><br>
+                            <span class="hero-subtext">Verified.</span>
+                        </h1>
+                        <p class="hero-text">
+                            FaceDInterview revolutionizes online recruitment by ensuring every candidate is genuine. Our advanced AI-powered proctoring system eliminates proxy interviews, detects malpractices, and provides complete transparency throughout the assessment process.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#features" class="btn-explore">
+                                Explore Platform
+                                <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                            </a>
+                            <a href="#demo" class="btn-demo">
+                                Watch Demo
+                                <svg class="btn-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-visual" data-aos="fade-left">
+                        <div class="float-animation">
+                            <div class="glass-card">
+                                <div class="detection-panel">
+                                    <div class="detection-header">
+                                        <div class="status-icon">
+                                            <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                        </div>
+                                        <div>
+                                            <p class="status-text-primary">Face Detection Active</p>
+                                            <p class="status-text-secondary">Real-time monitoring enabled</p>
+                                        </div>
+                                    </div>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill"></div>
+                                    </div>
+                                </div>
+                                <div class="stats-grid">
+                                    <div class="stat-box">
+                                        <p class="stat-value">99.8%</p>
+                                        <p class="stat-label">Accuracy</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <p class="stat-value">24/7</p>
+                                        <p class="stat-label">Monitoring</p>
+                                    </div>
+                                    <div class="stat-box">
+                                        <p class="stat-value">100%</p>
+                                        <p class="stat-label">Secure</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="stats-section">
+                     <div class="stats-container container">
+                         <div class="stats-grid-main">
+                             <div data-aos="fade-up" data-aos-delay="0">
+                                 <div class="stat-item-main">50K+</div>
+                                 <div class="stat-item-label">Assessments Conducted</div>
+                             </div>
+                             <div data-aos="fade-up" data-aos-delay="100">
+                                 <div class="stat-item-main">98%</div>
+                                 <div class="stat-item-label">Fraud Detection Rate</div>
+                             </div>
+                             <div data-aos="fade-up" data-aos-delay="200">
+                                 <div class="stat-item-main">500+</div>
+                                 <div class="stat-item-label">Companies Trust Us</div>
+                             </div>
+                             <div data-aos="fade-up" data-aos-delay="300">
+                                 <div class="stat-item-main">15+</div>
+                                 <div class="stat-item-label">Countries Worldwide</div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        
+
+        <!-- Features Section -->
+        <section id="features" class="section section-bg-white">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title gradient-text">The Ultimate Recruitment Shield</h2>
+                    <p class="section-subtitle">Everything you need to conduct secure, fair, and insightful online assessments that truly identify authentic talent.</p>
+                </div>
+
+                <!-- Feature 1 - Image Left -->
+                <div class="feature-row" data-aos="fade-right">
+                    <div class="feature-visual">
+                        <div class="feature-glow feature-glow-purple"></div>
+                        <div class="realtime-proctoring-window">
+                            <div class="window-header">
+                                <div class="window-title">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    Proctoring Monitor
+                                </div>
+                                <div class="window-controls">
+                                    <div class="window-control control-close"></div>
+                                    <div class="window-control control-minimize"></div>
+                                    <div class="window-control control-maximize"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="proctoring-content">
+                                <div class="proctoring-status">
+                                    <div class="status-indicator"></div>
+                                    <span class="status-text">Monitoring Active</span>
+                                </div>
+                                
+                                <div class="detection-log" id="detection-log">
+                                    <div class="carousel-container" id="carousel-container">
+                                        <!-- Carousel items will be dynamically generated -->
+                                    </div>
+                                    <div class="ai-detected-message" id="ai-detected-message" style="display: none;">
+                                        AI Tool Detected ⚠️
+                                    </div>
+                                </div>
+                                
+                                <!-- AI Tool Detected Alert Card -->
+                                <div class="ai-tool-alert" id="ai-tool-alert">
+                                    <div class="ai-tool-alert-header">
+                                        <div class="ai-tool-alert-icon">
+                                            <svg fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                            </svg>
+                                        </div>
+                                        <h4 class="ai-tool-alert-title">AI Tool Detected</h4>
+                                    </div>
+                                    <p class="ai-tool-alert-message">Please disable AI-based assistance tools to continue the test</p>
+                                    <div class="ai-tool-alert-connector"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-tag tag-purple">CORE SECURITY</div>
+                        <h3 class="feature-title">AI-Powered Anti-Proxy Proctoring</h3>
+                        <p class="feature-description">
+                            Our flagship feature leverages cutting-edge artificial intelligence and facial recognition technology to ensure the candidate taking the assessment is the genuine individual you invited. We detect multiple faces, screen changes, suspicious behaviors, and proxy attempts in real-time.
+                        </p>
+                        <div class="feature-list">
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Continuous facial recognition throughout assessment</p>
+                            </div>
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Multiple person detection alerts</p>
+                            </div>
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Tab switching and window focus monitoring</p>
+                            </div>
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-green" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Suspicious activity pattern recognition</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 - Image Right -->
+                <div class="feature-row" data-aos="fade-left" style="grid-template-columns: 1fr 1fr;">
+                    <div class="feature-visual" style="order: 2;">
+                        <div class="feature-glow feature-glow-cyan"></div>
+                        <div class="feature-card-visual feature-card-cyan">
+                            <div class="feature-card-inner">
+                                <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <div class="feature-list">
+                                    <div class="feature-badge">
+                                        <span class="feature-badge-text">MCQ Questions ✓</span>
+                                    </div>
+                                    <div class="feature-badge">
+                                        <span class="feature-badge-text">Coding Challenges ✓</span>
+                                    </div>
+                                    <div class="feature-badge">
+                                        <span class="feature-badge-text">Essay Writing ✓</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content" style="order: 1;">
+                        <div class="feature-tag tag-cyan">FLEXIBLE PLATFORM</div>
+                        <h3 class="feature-title">Custom Exam Builder & Question Library</h3>
+                        <p class="feature-description">
+                            Create assessments that perfectly match your hiring needs. Our intuitive platform gives you complete control to design tailored tests with multiple question types, difficulty levels, and custom scoring systems. Build comprehensive question banks that grow with your organization.
+                        </p>
+                        <div class="feature-list">
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Multiple choice, coding, essay, and practical questions</p>
+                            </div>
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Randomized question distribution to prevent cheating</p>
+                            </div>
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Timed sections and automatic submission</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 - Image Left -->
+                <div class="feature-row" data-aos="fade-right">
+                    <div class="feature-visual">
+                        <div class="feature-glow feature-glow-orange"></div>
+                        <div class="feature-card-visual feature-card-orange">
+                            <div class="feature-card-inner">
+                                <svg class="feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <div class="feature-badge" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                        <span class="feature-badge-text">Recording Session</span>
+                                        <span class="feature-badge-text" style="color: #fca5a5;">● LIVE</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; color: white; font-size: 0.875rem;">
+                                        <div>Video: ✓</div>
+                                        <div>Audio: ✓</div>
+                                        <div>Screen: ✓</div>
+                                        <div>Activity: ✓</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-tag tag-orange">COMPLETE TRANSPARENCY</div>
+                        <h3 class="feature-title">End-to-End Session Recording</h3>
+                        <p class="feature-description">
+                            Get complete visibility into every assessment with secure video, audio, screen, and interaction recording. Verify candidate authenticity and make confident, data-driven hiring decisions.
+                        </p>
+                        <div class="feature-list">
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-orange" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Full HD video recording with timestamp markers</p>
+                            </div>
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-orange" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Detailed activity logs and interaction tracking</p>
+                            </div>
+                            <div class="feature-list-item">
+                                <svg class="check-icon check-icon-orange" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <p class="feature-list-text">Secure cloud storage with easy playback interface</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Showcase Section - Desktop Application -->
+        <section class="video-section">
+            <div class="video-section-bg"></div>
+            
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <div class="video-badge">
+                        <span class="video-badge-text">🖥️ POWERFUL DESKTOP APPLICATION</span>
+                    </div>
+                    <h2 class="section-title">
+                        See <span class="gradient-text">FaceDInterview</span> in Action
+                    </h2>
+                    <p class="section-subtitle">
+                        Watch how our comprehensive desktop application streamlines your entire recruitment process from exam creation to candidate evaluation
+                    </p>
+                </div>
+
+                <div class="video-grid">
+                    <!-- Left Content -->
+                    <div class="video-side-content" data-aos="fade-right">
+                        <div class="video-feature-card">
+                            <div class="video-feature-glow video-feature-glow-purple"></div>
+                            <div class="video-feature-content video-feature-content-purple">
+                                <div class="video-feature-icon-wrapper video-feature-icon-purple">
+                                    <svg class="video-feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="video-feature-title">Full-Featured Desktop App</h3>
+                                <p class="video-feature-desc">
+                                    Native Windows application with all features integrated - no browser limitations, enhanced security, and offline capabilities.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="video-feature-card">
+                            <div class="video-feature-glow video-feature-glow-cyan"></div>
+                            <div class="video-feature-content video-feature-content-cyan">
+                                <div class="video-feature-icon-wrapper video-feature-icon-cyan">
+                                    <svg class="video-feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="video-feature-title">Lightning Fast Performance</h3>
+                                <p class="video-feature-desc">
+                                    Optimized desktop performance ensures smooth operation even with multiple simultaneous assessments and real-time monitoring.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Center Video -->
+                    <div class="video-main-container" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="video-main-glow"></div>
+                            
+                            <!-- Video Container -->
+                        <div class="video-wrapper">
+                            <div class="video-inner">
+                                    <!-- Local Video File -->
+                                    <video 
+                                        id="main-video"
+                                        controls 
+                                        width="100%" 
+                                        height="100%" 
+                                        style="width:100%; height:100%; object-fit:cover;"
+                                        preload="metadata"
+                                        poster=""
+                                        onerror="handleVideoError(this)"
+                                        onloadstart="handleVideoLoadStart(this)"
+                                        oncanplay="handleVideoCanPlay(this)"
+                                    >
+                                        <source src="{% static 'videos/Face-D-Interview.mp4' %}" type="video/mp4">
+                                        <!-- Fallback paths -->
+                                        <source src="/static/videos/Face-D-Interview.mp4" type="video/mp4">
+                                        <source src="./static/videos/Face-D-Interview.mp4" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                    
+                                    <!-- Fallback / Loading State -->
+                                <div class="video-placeholder" id="video-placeholder">
+                                    <div class="video-placeholder-content">
+                                        <div class="play-button">
+                                            <svg class="play-icon" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"></path>
+                                                </svg>
+                                            </div>
+                                        <p class="video-placeholder-title">Watch Platform Demo</p>
+                                        <p class="video-placeholder-subtitle">See how FaceDInterview works</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Video Info Bar -->
+                            <div class="video-info-bar">
+                                <div class="video-info-left">
+                                    <div class="video-info-icon">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                        <p class="video-info-title">Product Walkthrough</p>
+                                        <p class="video-info-subtitle">Complete platform overview</p>
+                                        </div>
+                                    </div>
+                                <div class="video-info-badges">
+                                    <span class="video-badge-small video-badge-green">HD Quality</span>
+                                    <span class="video-badge-small video-badge-blue" id="video-duration">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Feature Badges -->
+                        <div class="floating-badge floating-badge-left">
+                            <div class="floating-badge-content">
+                                <div class="floating-badge-icon floating-badge-icon-green">
+                                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                <span class="floating-badge-text">Easy to Use</span>
+                                </div>
+                            </div>
+
+                        <div class="floating-badge floating-badge-right">
+                            <div class="floating-badge-content">
+                                <div class="floating-badge-icon floating-badge-icon-purple">
+                                        <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                <span class="floating-badge-text">Powerful</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Content -->
+                    <div class="video-side-content" data-aos="fade-left">
+                        <div class="video-feature-card">
+                            <div class="video-feature-glow video-feature-glow-orange"></div>
+                            <div class="video-feature-content video-feature-content-orange">
+                                <div class="video-feature-icon-wrapper video-feature-icon-orange">
+                                    <svg class="video-feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="video-feature-title">Enterprise-Grade Security</h3>
+                                <p class="video-feature-desc">
+                                    Desktop application ensures maximum data security with local processing, encrypted storage, and no dependency on browser security.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="video-feature-card">
+                            <div class="video-feature-glow video-feature-glow-green"></div>
+                            <div class="video-feature-content video-feature-content-green">
+                                <div class="video-feature-icon-wrapper video-feature-icon-green">
+                                    <svg class="video-feature-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="video-feature-title">Intuitive Dashboard</h3>
+                                <p class="video-feature-desc">
+                                    Clean, professional interface designed specifically for recruiters - manage everything from a single powerful desktop dashboard.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- How It Works Section with Interactive Tabs -->
+        <section id="how-it-works" class="section section-bg-gray">
+            <div class="section-bg-gray"></div>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title">How <span class="gradient-text">FaceDInterview</span> Works</h2>
+                    <p class="section-subtitle">A simple, powerful workflow to transform your hiring process and find authentic talent in four easy steps.</p>
+                </div>
+
+                <!-- Interactive Tab Navigation -->
+                <div class="tabs-nav" data-aos="fade-up" data-aos-delay="100">
+                    <button class="tab-button tab-button-active" onclick="showTab(0)">
+                        <span class="text-sm mr-1">📝</span> Create Exam
+                    </button>
+                    <button class="tab-button tab-button-inactive" onclick="showTab(1)">
+                        <span class="text-sm mr-1">📧</span> Invite Candidates
+                    </button>
+                    <button class="tab-button tab-button-inactive" onclick="showTab(2)">
+                        <span class="text-sm mr-1">🎥</span> Monitor & Record
+                    </button>
+                    <button class="tab-button tab-button-inactive" onclick="showTab(3)">
+                        <span class="text-sm mr-1">✅</span> Review & Hire
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tabs-content">
+                    <!-- Tab 1 -->
+                    <div class="tab-content active">
+                        <div class="tab-panel">
+                            <div class="tab-grid">
+                                <div>
+                                    <div class="tab-number tab-number-purple">01</div>
+                                    <h3 class="tab-heading">Create Your Exam</h3>
+                                    <p class="tab-description">
+                                        Design comprehensive assessments using our intuitive exam builder. Choose from multiple question types including MCQs, coding challenges, essay questions, and practical assignments. Set time limits, difficulty levels, and custom scoring rules.
+                                    </p>
+                                    <ul class="tab-list">
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Drag-and-drop question builder
+                                        </li>
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Import from existing question banks
+                                        </li>
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Randomize questions for each candidate
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="tab-visual">
+                                    <div class="tab-card-wrapper tab-card-wrapper-purple">
+                                        <div class="tab-card">
+                                            <div class="tab-card-header">
+                                                <span class="tab-card-title">Question Bank</span>
+                                                <span class="tab-card-badge tab-card-badge-green">250 Questions</span>
+                                            </div>
+                                            <div class="question-list">
+                                                <div class="question-item question-item-purple">
+                                                    <p class="question-item-title">Technical Skills</p>
+                                                    <p class="question-item-count">120 questions</p>
+                                                </div>
+                                                <div class="question-item question-item-blue">
+                                                    <p class="question-item-title">Coding Challenges</p>
+                                                    <p class="question-item-count">80 questions</p>
+                                                </div>
+                                                <div class="question-item question-item-indigo">
+                                                    <p class="question-item-title">Behavioral</p>
+                                                    <p class="question-item-count">50 questions</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2 -->
+                    <div class="tab-content">
+                        <div class="tab-panel">
+                            <div class="tab-grid" style="grid-template-columns: 1fr 1fr;">
+                                <div style="order: 2;">
+                                    <div class="tab-number tab-number-cyan">02</div>
+                                    <h3 class="tab-heading">Invite Candidates</h3>
+                                    <p class="tab-description">
+                                        Send personalized, secure invitations to candidates via email. Each invitation contains a unique access link with built-in security measures. Schedule assessments for specific dates and times, or allow flexible completion windows.
+                                    </p>
+                                    <ul class="tab-list">
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon tab-list-icon-cyan" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Bulk email invitations
+                                        </li>
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon tab-list-icon-cyan" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Unique secure access links
+                                        </li>
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon tab-list-icon-cyan" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Automated reminders
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="tab-visual" style="order: 1;">
+                                    <div class="tab-card-wrapper tab-card-wrapper-cyan">
+                                        <div class="tab-card">
+                                            <div class="email-card-header">
+                                                <div class="email-icon">✉</div>
+                                                <div>
+                                                    <p class="email-title">Invitation Email</p>
+                                                    <p class="email-subtitle">Scheduled Assessment</p>
+                                                </div>
+                                            </div>
+                                            <div class="email-body">
+                                                <p>Dear Candidate,</p>
+                                                <p>You've been invited to take the <strong>Technical Assessment</strong></p>
+                                                <div class="access-code-box">
+                                                    <p class="access-code-label">Unique Access Code</p>
+                                                    <p class="access-code">FDI-2025-XY7Z</p>
+                                                </div>
+                                                <button class="email-button">Start Assessment</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3 -->
+                    <div class="tab-content">
+                        <div class="tab-panel">
+                            <div class="tab-grid">
+                                <div>
+                                    <div class="tab-number tab-number-orange">03</div>
+                                    <h3 class="tab-heading">Monitor & Record</h3>
+                                    <p class="tab-description">
+                                        Our AI-powered proctoring system automatically monitors every assessment in real-time. Advanced algorithms detect suspicious behavior, multiple faces, tab switches, and unusual patterns. Everything is recorded for later review with complete transparency.
+                                    </p>
+                                    <ul class="tab-list">
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            24/7 automated monitoring
+                                        </li>
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Real-time alerts for violations
+                                        </li>
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            HD video and screen recording
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="tab-visual">
+                                    <div class="tab-card-wrapper tab-card-wrapper-orange">
+                                        <div class="tab-card">
+                                            <div class="monitoring-card">
+                                                <div class="monitoring-title">Live Monitoring</div>
+                                                <div class="monitoring-status">
+                                                    <span class="status-dot"></span>
+                                                    ACTIVE
+                                            </div>
+                                            </div>
+                                            <div class="video-feed">
+                                                <div class="video-feed-content">
+                                                    <svg class="video-feed-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                                    </svg>
+                                                    <p class="video-feed-text">Candidate Video Feed</p>
+                                                </div>
+                                            </div>
+                                            <div class="monitoring-badges">
+                                                <div class="monitoring-badge monitoring-badge-green">
+                                                    Face: ✓
+                                                </div>
+                                                <div class="monitoring-badge monitoring-badge-green">
+                                                    Focus: ✓
+                                                </div>
+                                                <div class="monitoring-badge monitoring-badge-yellow">
+                                                    Alerts: 1
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4 -->
+                    <div class="tab-content">
+                        <div class="tab-panel">
+                            <div class="tab-grid" style="grid-template-columns: 1fr 1fr;">
+                                <div style="order: 2;">
+                                    <div class="tab-number tab-number-green">04</div>
+                                    <h3 class="tab-heading">Review & Hire</h3>
+                                    <p class="tab-description">
+                                        Access comprehensive reports with scores, video recordings, activity logs, and AI-generated insights. Watch session replays, review flagged incidents, and compare candidates side-by-side. Make data-driven hiring decisions with complete confidence in candidate authenticity.
+                                    </p>
+                                    <ul class="tab-list">
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Detailed performance analytics
+                                        </li>
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            Video replay with timestamps
+                                        </li>
+                                        <li class="tab-list-item">
+                                            <svg class="tab-list-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                            AI-powered authenticity score
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="tab-visual" style="order: 1;">
+                                    <div class="tab-card-wrapper tab-card-wrapper-green">
+                                        <div class="tab-card">
+                                            <div class="tab-card-header">
+                                                <span class="tab-card-title">Assessment Report</span>
+                                                <span class="tab-card-badge tab-card-badge-green">COMPLETED</span>
+                                            </div>
+                                            <div class="report-card-body">
+                                                <div class="score-item">
+                                                    <div class="score-label">Overall Score</div>
+                                                    <div class="score-value">92/100</div>
+                                                    </div>
+                                                <div class="score-bar-bg">
+                                                    <div class="score-bar-fill score-bar-green" style="width: 92%"></div>
+                                                    </div>
+                                                <div class="score-item">
+                                                    <div class="score-label">Authenticity</div>
+                                                    <div class="score-value">98/100</div>
+                                                </div>
+                                                <div class="score-bar-bg">
+                                                    <div class="score-bar-fill score-bar-blue" style="width: 98%"></div>
+                                                    </div>
+                                                <div class="verification-box">
+                                                    <p class="verification-title">✓ No violations detected</p>
+                                                    <p class="verification-text">Candidate verified authentic</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section with Accordion -->
+        <section class="section section-bg-white">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title">Why Organizations Choose <span class="gradient-text">FaceDInterview</span></h2>
+                    <p class="section-subtitle">Discover the advantages that make us the preferred choice for secure online assessments</p>
+                </div>
+
+                <div class="accordion-list" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Accordion Item 1 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-title">🛡️ Unmatched Security & Fraud Prevention</span>
+                            <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner">
+                                <p class="accordion-text">
+                                    Our advanced AI-powered proctoring system represents the cutting edge in online assessment security. We don't just record sessions – we actively analyze behavior patterns, detect anomalies, and flag suspicious activities in real-time.
+                                </p>
+                                <ul class="accordion-list-content">
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-purple">✓</span>
+                                        <span>Machine learning algorithms trained on millions of assessment sessions</span>
+                                    </li>
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-purple">✓</span>
+                                        <span>98% success rate in detecting proxy candidates and fraudulent attempts</span>
+                                    </li>
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-purple">✓</span>
+                                        <span>Continuous face recognition with liveness detection to prevent photo spoofing</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 2 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-title">⚙️ Complete Customization & Flexibility</span>
+                            <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner">
+                                <p class="accordion-text">
+                                    Every organization has unique hiring needs. FaceDInterview provides unparalleled flexibility to create assessments that perfectly match your requirements, from entry-level screening to senior technical evaluations.
+                                </p>
+                                <ul class="accordion-list-content">
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-cyan">✓</span>
+                                        <span>Support for 10+ programming languages with auto-compilation and testing</span>
+                                    </li>
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-cyan">✓</span>
+                                        <span>Custom branding with your logo, colors, and email templates</span>
+                                    </li>
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-cyan">✓</span>
+                                        <span>White-label options for agencies and enterprise clients</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 3 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-title">📊 Deep Analytics & Insights</span>
+                            <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner">
+                                <p class="accordion-text">
+                                    Go beyond simple pass/fail scores. Our comprehensive analytics dashboard provides actionable insights that help you understand not just what candidates know, but how they think and work under pressure.
+                                </p>
+                                <ul class="accordion-list-content">
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-orange">✓</span>
+                                        <span>Time-spent analysis on each question reveals problem-solving approach</span>
+                                    </li>
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-orange">✓</span>
+                                        <span>Comparative benchmarking against other candidates and industry standards</span>
+                                    </li>
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-orange">✓</span>
+                                        <span>Exportable reports in PDF, CSV, and JSON formats for easy integration</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 4 -->
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(this)">
+                            <span class="accordion-title">🌍 Global Reach with Local Support</span>
+                            <svg class="accordion-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-content-inner">
+                                <p class="accordion-text">
+                                    Whether you're hiring locally or building a global team, FaceDInterview scales with your needs. Our platform is trusted by organizations across 15+ countries, from startups to Fortune 500 companies.
+                                </p>
+                                <ul class="accordion-list-content">
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-green">✓</span>
+                                        <span>24/7 customer support with average response time under 2 hours</span>
+                                    </li>
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-green">✓</span>
+                                        <span>Multi-language support for assessments and user interface</span>
+                                    </li>
+                                    <li class="accordion-list-item">
+                                        <span class="accordion-checkmark accordion-checkmark-green">✓</span>
+                                        <span>GDPR and SOC 2 compliant with data centers in multiple regions</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section with Parallax Effect -->
+        <section id="about" class="about-section">
+            <div class="about-section-bg"></div>
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-header" data-aos="fade-up">
+                        <h2 class="about-title">Our Mission: Building Trust in Remote Hiring</h2>
+                        <div class="about-divider"></div>
+                        <p class="about-description">
+                            At FaceDInterview, we believe true talent deserves a fair chance. In the era of remote work, ensuring candidate authenticity has become the biggest challenge for growing organizations worldwide.
+                        </p>
+                    </div>
+
+                    <div class="about-cards">
+                        <div class="about-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="about-card-icon">🎯</div>
+                            <h3 class="about-card-title">Our Vision</h3>
+                            <p class="about-card-text">
+                                To create a world where every hiring decision is based on genuine talent, not fraudulent credentials or proxy interviews.
+                            </p>
+                        </div>
+                        <div class="about-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="about-card-icon">💡</div>
+                            <h3 class="about-card-title">Our Innovation</h3>
+                            <p class="about-card-text">
+                                Combining AI, machine learning, and behavioral analysis to detect fraud with unprecedented accuracy while respecting privacy.
+                            </p>
+                        </div>
+                        <div class="about-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="about-card-icon">🤝</div>
+                            <h3 class="about-card-title">Our Commitment</h3>
+                            <p class="about-card-text">
+                                Empowering companies to make confident hiring decisions while giving authentic candidates the opportunity they deserve.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="about-cta" data-aos="fade-up" data-aos-delay="400">
+                        <p class="about-cta-text">
+                            We've helped over 500 organizations across 15 countries eliminate proxy interviews and hire with confidence. Our platform has processed over 50,000 assessments, maintaining a 98% fraud detection rate while ensuring a seamless experience for legitimate candidates. Join the companies that have transformed their hiring process with FaceDInterview.
+                        </p>
+                        <div class="about-cta-button-wrapper">
+                            <a href="#features" class="about-cta-button">
+                                Start Your Journey
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section (Slider) -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="testimonials-header" data-aos="fade-up">
+                    <h2 class="testimonials-title">Trusted by <span class="gradient-text">Leading Organizations</span></h2>
+                    <p class="testimonials-subtitle">See what our clients say about their experience with FaceDInterview</p>
+                </div>
+
+                <div class="testimonials-container">
+                    <div class="testimonial-wrapper" data-aos="fade-up" data-aos-delay="200">
+                        <div class="testimonial-slider" id="testimonial-slider">
+                            <!-- Testimonial 1 -->
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-author">
+                                        <div class="testimonial-avatar testimonial-avatar-purple">
+                                            R
+                        </div>
+                                        <div>
+                                            <p class="testimonial-name">Rajesh Kumar</p>
+                                            <p class="testimonial-role">HR Director, Tech Solutions Inc.</p>
+                        </div>
+                        </div>
+                                    <div class="testimonial-rating">
+                                        ★★★★★
+                        </div>
+                                    <p class="testimonial-text">
+                                        "FaceDInterview completely transformed our hiring process. We detected 5 proxy candidates in our first month alone! The video recordings and AI analysis give us complete confidence in our hiring decisions. Best investment we've made in our recruitment technology."
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Testimonial 2 -->
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-author">
+                                        <div class="testimonial-avatar testimonial-avatar-cyan">
+                                            S
+                                        </div>
+                                        <div>
+                                            <p class="testimonial-name">Sarah Mitchell</p>
+                                            <p class="testimonial-role">Talent Acquisition Lead, Global Innovations</p>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">
+                                        ★★★★★
+                                    </div>
+                                    <p class="testimonial-text">
+                                        "The custom exam builder is incredibly intuitive. We created comprehensive technical assessments in minutes. The detailed analytics help us identify not just the right skills, but the right fit for our team culture. Highly recommended!"
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Testimonial 3 -->
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-author">
+                                        <div class="testimonial-avatar testimonial-avatar-orange">
+                                            A
+                                        </div>
+                                        <div>
+                                            <p class="testimonial-name">Ahmed Hassan</p>
+                                            <p class="testimonial-role">CTO, Digital Ventures</p>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-rating">
+                                        ★★★★★
+                                    </div>
+                                    <p class="testimonial-text">
+                                        "As a tech company, we were skeptical about online assessments due to cheating concerns. FaceDInterview solved that completely. The coding environment works flawlessly, and the proctoring gives us peace of mind. Game changer for remote hiring."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slider Controls -->
+                    <div class="testimonial-controls">
+                        <button onclick="previousTestimonial()" class="testimonial-nav-button">
+                            ‹
+                        </button>
+                        <div class="testimonial-dots" id="testimonial-dots">
+                            <span class="testimonial-dot testimonial-dot-active" onclick="goToTestimonial(0)"></span>
+                            <span class="testimonial-dot testimonial-dot-inactive" onclick="goToTestimonial(1)"></span>
+                            <span class="testimonial-dot testimonial-dot-inactive" onclick="goToTestimonial(2)"></span>
+                        </div>
+                        <button onclick="nextTestimonial()" class="testimonial-nav-button">
+                            ›
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="cta-section-bg"></div>
+            <div class="container" data-aos="zoom-in">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to Hire with Confidence?</h2>
+                    <p class="cta-text">
+                    Join hundreds of organizations that have eliminated proxy interviews and built stronger teams with FaceDInterview.
+                </p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn-cta-primary">
+                        Get Started Free
+                            <svg class="btn-icon-small" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </a>
+                        <a href="#demo" class="btn-cta-secondary">
+                        Schedule Demo
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <!-- Main Footer Content -->
+        <div class="footer-main">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-company">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <span class="footer-logo-text">FaceDInterview</span>
+                    </div>
+                    <p class="footer-description">
+                        Revolutionizing online recruitment with AI-powered proctoring technology. We ensure authentic talent verification through advanced fraud detection and complete session transparency.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">
+                            <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="footer-section-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features" class="footer-link">Features</a></li>
+                        <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
+                        <li><a href="#about" class="footer-link">About Us</a></li>
+                        <li><a href="#pricing" class="footer-link">Pricing</a></li>
+                        <li><a href="#testimonials" class="footer-link">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support & Resources -->
+                <div>
+                    <h3 class="footer-section-title">Support & Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Help Center</a></li>
+                        <li><a href="#" class="footer-link">Documentation</a></li>
+                        <li><a href="#" class="footer-link">API Reference</a></li>
+                        <li><a href="#" class="footer-link">System Status</a></li>
+                        <li><a href="#" class="footer-link">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Newsletter Subscription -->
+            <div class="footer-newsletter">
+                <div class="newsletter-content">
+                    <h3 class="newsletter-title">Stay Updated</h3>
+                    <p class="newsletter-text">Get the latest updates on new features and improvements</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button class="newsletter-button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <div class="footer-bottom-inner">
+                    <div class="footer-copyright">
+                        © 2025 FaceDInterview. All rights reserved.
+                    </div>
+                    <div class="footer-bottom-links">
+                        <a href="#" class="footer-bottom-link">Privacy Policy</a>
+                        <a href="#" class="footer-bottom-link">Terms of Service</a>
+                        <a href="#" class="footer-bottom-link">Cookie Policy</a>
+                        <a href="#" class="footer-bottom-link">Security</a>
+                    </div>
+                </div>
+                <div class="footer-credits">
+                    <p>FaceDInterview is powered by advanced AI technology to ensure authentic talent verification and secure recruitment processes.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <p class="cookie-text">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+        <div class="cookie-actions">
+            <button id="accept-cookies" class="btn-cookie-accept">Accept</button>
+            <button id="decline-cookies" class="btn-cookie-decline">Decline</button>
+        </div>
+    </div>
+
+
+    <!-- Particle.js for hero animation (async loading) -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" async></script>
+    <!-- AOS (Animate On Scroll) Library (async loading) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" async></script>
+
+    <script>
+        // Initialize AOS (delayed for faster initial load)
+        setTimeout(() => {
+            if (typeof AOS !== 'undefined') {
+        AOS.init({
+                    duration: 600,
+            once: true,
+            offset: 50,
+        });
+            }
+        }, 300);
+
+        // Particle.js configuration (simplified for faster loading)
+        setTimeout(() => {
+            if (typeof particlesJS !== 'undefined') {
+        particlesJS('particles-js', {
+            "particles": {
+                        "number": { "value": 30, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffffff" },
+                        "shape": { "type": "circle" },
+                        "opacity": { "value": 0.3, "random": false },
+                        "size": { "value": 2, "random": true },
+                        "line_linked": { "enable": true, "distance": 100, "color": "#ffffff", "opacity": 0.2, "width": 1 },
+                        "move": { "enable": true, "speed": 3, "direction": "none", "random": false, "straight": false, "out_mode": "out" }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                        "events": { "onhover": { "enable": false }, "onclick": { "enable": false }, "resize": true },
+                        "modes": { "repulse": { "distance": 100, "duration": 0.4 } }
+            },
+            "retina_detect": true
+                });
+            }
+        }, 500);
+
+        // --- Tab Functionality ---
+        function showTab(index) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            const tabButtons = document.querySelectorAll('.tab-button');
+            
+            tabContents.forEach((content, i) => {
+                if (i === index) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+            
+            tabButtons.forEach((button, i) => {
+                if (i === index) {
+                    button.classList.remove('tab-button-inactive');
+                    button.classList.add('tab-button-active');
+                } else {
+                    button.classList.remove('tab-button-active');
+                    button.classList.add('tab-button-inactive');
+                }
+            });
+        }
+
+        // --- Accordion Functionality ---
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            const allContents = document.querySelectorAll('.accordion-content');
+            const allIcons = document.querySelectorAll('.accordion-header svg');
+            
+            // Close all accordions
+            allContents.forEach((item, index) => {
+                if (item !== content && item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    allIcons[index].style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            // Toggle current accordion
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- Testimonial Slider ---
+        let currentTestimonial = 0;
+        const testimonialSlider = document.getElementById('testimonial-slider');
+        const testimonialDots = document.querySelectorAll('#testimonial-dots span');
+        const totalTestimonials = document.querySelectorAll('.testimonial-slide').length;
+
+        function updateTestimonialDots() {
+            testimonialDots.forEach((dot, index) => {
+                if (index === currentTestimonial) {
+                    dot.classList.remove('bg-gray-300');
+                    dot.classList.add('bg-purple-600');
+                } else {
+                    dot.classList.remove('bg-purple-600');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }
+
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            testimonialSlider.scrollTo({
+                left: testimonialSlider.offsetWidth * index,
+                behavior: 'smooth'
+            });
+            updateTestimonialDots();
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            goToTestimonial(currentTestimonial);
+        }
+
+        function previousTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+            goToTestimonial(currentTestimonial);
+        }
+
+        // Auto-advance testimonials every 5 seconds
+        setInterval(nextTestimonial, 5000);
+
+        // Update dots on scroll
+        testimonialSlider.addEventListener('scroll', () => {
+            const scrollPosition = testimonialSlider.scrollLeft;
+            const slideWidth = testimonialSlider.offsetWidth;
+            const newIndex = Math.round(scrollPosition / slideWidth);
+            if (newIndex !== currentTestimonial) {
+                currentTestimonial = newIndex;
+                updateTestimonialDots();
+            }
+        });
+
+        // --- Cookie Banner Logic ---
+        const cookieBanner = document.getElementById('cookie-banner');
+        const acceptCookiesBtn = document.getElementById('accept-cookies');
+        const declineCookiesBtn = document.getElementById('decline-cookies');
+
+        // Check if cookie consent has been given
+        if (!localStorage.getItem('cookie_consent')) {
+             setTimeout(() => {
+                cookieBanner.classList.remove('translate-y-full');
+            }, 2000); // Show banner after 2 seconds
+        }
+
+        const handleCookieConsent = (consent) => {
+            localStorage.setItem('cookie_consent', consent);
+            cookieBanner.classList.add('translate-y-full');
+        };
+
+        acceptCookiesBtn.addEventListener('click', () => handleCookieConsent('accepted'));
+        declineCookiesBtn.addEventListener('click', () => handleCookieConsent('declined'));
+
+        // --- Mobile Menu Toggle ---
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('animate__animated', 'animate__fadeInDown');
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+            }
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                const mobileMenu = document.getElementById('mobile-menu');
+                const menuIcon = document.getElementById('menu-icon');
+                mobileMenu.classList.add('hidden');
+                menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+            });
+        });
+
+        // --- Smooth Scroll for Navigation Links ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // --- Scroll Progress Indicator ---
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            
+            // You can add a progress bar element if needed
+            // document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // --- Number Counter Animation ---
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const animateCounter = (element) => {
+            const target = parseInt(element.textContent);
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const updateCounter = () => {
+                current += step;
+                if (current < target) {
+                    element.textContent = Math.floor(current) + (element.textContent.includes('+') ? '+' : '') + (element.textContent.includes('%') ? '%' : '');
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target + (element.textContent.includes('+') ? '+' : '') + (element.textContent.includes('%') ? '%' : '');
+                }
+            };
+            
+            updateCounter();
+        };
+
+        // Observe stats numbers for animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.text-5xl');
+                    numbers.forEach(num => {
+                        if (!num.classList.contains('animated')) {
+                            num.classList.add('animated');
+                            // animateCounter(num);
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe the stats section
+        const statsSection = document.querySelector('.from-purple-600.to-indigo-600');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // --- Page Scroll to Top on Refresh ---
+        window.addEventListener('beforeunload', function() {
+            window.scrollTo(0, 0);
+        });
+
+        // Ensure page starts at top
+        window.addEventListener('load', function() {
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        });
+
+        // Force scroll to top on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            window.scrollTo(0, 0);
+        });
+
+        // --- Video Loading Fix ---
+        function loadVideo() {
+            const video = document.getElementById('main-video');
+            const placeholder = document.getElementById('video-placeholder');
+            
+            console.log('Video element:', video);
+            console.log('Placeholder element:', placeholder);
+            
+            if (video && placeholder) {
+                // Hide placeholder when video loads
+                video.addEventListener('loadeddata', function() {
+                    console.log('Video loaded successfully');
+                    placeholder.style.display = 'none';
+                });
+                
+                // Show error message if video fails to load
+                video.addEventListener('error', function(e) {
+                    console.error('Video loading error:', e);
+                    placeholder.innerHTML = `
+                        <div class="text-center">
+                            <div class="w-24 h-24 bg-red-500/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                                <svg class="w-12 h-12 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-white text-lg font-semibold">Video Loading Issue</p>
+                            <p class="text-red-200 text-sm mt-2">Please check if the video file exists at: ${video.src || video.querySelector('source')?.src}</p>
+                            <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-white/20 text-white rounded-lg hover:bg-white/30 transition-colors">
+                                Refresh Page
+                            </button>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        // Video event handlers
+        function handleVideoError(video) {
+            console.error('Video error occurred:', video.error);
+            const placeholder = document.getElementById('video-placeholder');
+            if (placeholder) {
+                placeholder.innerHTML = `
+                    <div class="text-center">
+                        <div class="w-24 h-24 bg-red-500/20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                            <svg class="w-12 h-12 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-white text-lg font-semibold">Video Error</p>
+                        <p class="text-red-200 text-sm mt-2">Error: ${video.error?.message || 'Unknown error'}</p>
+                        <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-white/20 text-white rounded-lg hover:bg-white/30 transition-colors">
+                            Refresh Page
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function handleVideoLoadStart(video) {
+            console.log('Video load started');
+        }
+
+        function handleVideoCanPlay(video) {
+            console.log('Video can play');
+            const placeholder = document.getElementById('video-placeholder');
+            if (placeholder) {
+                placeholder.style.display = 'none';
+            }
+        }
+
+        // Initialize video when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(loadVideo, 1000);
+            setTimeout(updateVideoDuration, 1500);
+            initializeFooter();
+        });
+
+        // Initialize footer functionality
+        function initializeFooter() {
+            // Newsletter subscription
+            const newsletterForm = document.querySelector('footer .flex');
+            if (newsletterForm) {
+                const input = newsletterForm.querySelector('input[type="email"]');
+                const button = newsletterForm.querySelector('button');
+                
+                if (input && button) {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const email = input.value.trim();
+                        if (email && isValidEmail(email)) {
+                            // Simulate subscription
+                            button.textContent = 'Subscribed!';
+                            button.classList.add('bg-green-600', 'hover:bg-green-700');
+                            button.classList.remove('bg-purple-600', 'hover:bg-purple-700');
+                            input.value = '';
+                            setTimeout(() => {
+                                button.textContent = 'Subscribe';
+                                button.classList.remove('bg-green-600', 'hover:bg-green-700');
+                                button.classList.add('bg-purple-600', 'hover:bg-purple-700');
+                            }, 3000);
+                        } else {
+                            input.style.borderColor = '#ef4444';
+                            setTimeout(() => {
+                                input.style.borderColor = '#374151';
+                            }, 2000);
+                        }
+                    });
+                }
+            }
+
+            // Smooth scroll for footer links
+            const footerLinks = document.querySelectorAll('footer a[href^="#"]');
+            footerLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Function to update video duration dynamically
+        function updateVideoDuration() {
+            const video = document.getElementById('main-video');
+            const durationElement = document.getElementById('video-duration');
+            
+            if (video && durationElement) {
+                // Function to format duration
+                function formatDuration(seconds) {
+                    const minutes = Math.floor(seconds / 60);
+                    const remainingSeconds = Math.floor(seconds % 60);
+                    return `${minutes}:${remainingSeconds.toString().padStart(2, '0')} min`;
+                }
+                
+                // Update duration when metadata is loaded
+                function updateDuration() {
+                    if (video.duration && !isNaN(video.duration)) {
+                        durationElement.textContent = formatDuration(video.duration);
+                    }
+                }
+                
+                // Try to get duration immediately
+                updateDuration();
+                
+                // Also listen for duration change events
+                video.addEventListener('loadedmetadata', updateDuration);
+                video.addEventListener('durationchange', updateDuration);
+                
+                // Fallback: try again after a short delay
+                setTimeout(updateDuration, 500);
+                setTimeout(updateDuration, 1000);
+            }
+        }
+
+        // Animated Carousel Proctoring Demo
+        function initProctoringDemo() {
+            const aiToolAlert = document.getElementById('ai-tool-alert');
+            const carouselContainer = document.getElementById('carousel-container');
+            const aiDetectedMessage = document.getElementById('ai-detected-message');
+            const detectionLog = document.getElementById('detection-log');
+            
+            let isAlertVisible = false;
+            let aiToolDetected = false;
+            let currentIndex = 0;
+            let carouselInterval;
+            let simulateInterval;
+            
+            const activities = [
+                '✓ Assessment started',
+                '✓ Face recognition active', 
+                '✓ Screen monitoring enabled',
+                '✓ Browser focus detected',
+                '✓ Normal activity pattern',
+                '✓ No suspicious behavior detected',
+                '✓ Assessment progress normal',
+                '✓ Browser focus maintained'
+            ];
+
+            // Create carousel items
+            function createCarouselItems() {
+                carouselContainer.innerHTML = '';
+                
+                for (let i = 0; i < activities.length; i++) {
+                    const item = document.createElement('div');
+                    item.className = 'carousel-item';
+                    item.textContent = activities[i];
+                    item.dataset.index = i;
+                    carouselContainer.appendChild(item);
+                }
+                
+                updateCarouselPositions();
+            }
+
+            // Update carousel positions based on current index
+            function updateCarouselPositions() {
+                const items = carouselContainer.querySelectorAll('.carousel-item');
+                
+                items.forEach((item, index) => {
+                    const itemIndex = parseInt(item.dataset.index);
+                    const relativeIndex = (itemIndex - currentIndex + activities.length) % activities.length;
+                    
+                    // Remove all position classes
+                    item.classList.remove('center', 'above', 'below', 'hidden');
+                    
+                    if (relativeIndex === 0) {
+                        item.classList.add('center');
+                    } else if (relativeIndex === 1) {
+                        item.classList.add('below');
+                    } else if (relativeIndex === activities.length - 1) {
+                        item.classList.add('above');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Animate to next item
+            function animateToNext() {
+                if (aiToolDetected) return;
+                
+                currentIndex = (currentIndex + 1) % activities.length;
+                updateCarouselPositions();
+            }
+
+            // Show AI Tool Detected alert
+            function showAIToolAlert() {
+                if (!isAlertVisible && !aiToolDetected) {
+                    console.log('Showing AI Tool Detected message...');
+                    aiToolDetected = true;
+                    isAlertVisible = true;
+                    
+                    // Stop carousel animation
+                    if (carouselInterval) {
+                        clearInterval(carouselInterval);
+                    }
+                    
+                    // Stop simulation interval
+                    if (simulateInterval) {
+                        clearInterval(simulateInterval);
+                    }
+                    
+                    // Add CSS class to show AI detected message
+                    detectionLog.classList.add('show-ai-detected');
+                    
+                    // Show the alert card
+                    aiToolAlert.classList.add('show');
+                    
+                    // Hide alert and resume carousel after 30 seconds
+                    setTimeout(() => {
+                        hideAIToolAlert();
+                        resumeCarousel();
+                    }, 5000); // 5 seconds
+                }
+            }
+
+            // Hide AI Tool Detected alert (only called manually if needed)
+            function hideAIToolAlert() {
+                aiToolAlert.classList.remove('show');
+                detectionLog.classList.remove('show-ai-detected');
+                isAlertVisible = false;
+                aiToolDetected = false;
+            }
+
+            // Resume carousel after AI detection timeout
+            function resumeCarousel() {
+                console.log('Resuming carousel after AI detection timeout...');
+                
+                // Reset states
+                aiToolDetected = false;
+                isAlertVisible = false;
+                
+                // Restart carousel animation
+                carouselInterval = setInterval(animateToNext, 2000);
+                
+                // Restart simulation interval
+                simulateInterval = setInterval(simulateTabSwitch, Math.random() * 3000 + 5000);
+            }
+
+            // Simulate tab switching detection
+            function simulateTabSwitch() {
+                if (aiToolDetected) return;
+                
+                // Randomly decide to show AI detection (50% chance for testing)
+                if (Math.random() < 0.5) {
+                    console.log('AI Tool Detected!'); // Debug log
+                    showAIToolAlert();
+                }
+            }
+
+            // Start the demo after 3 seconds
+            setTimeout(() => {
+                createCarouselItems();
+                
+                // Start carousel animation every 2 seconds
+                carouselInterval = setInterval(animateToNext, 2000);
+                
+                // Simulate tab switching every 5-8 seconds (more frequent for testing)
+                simulateInterval = setInterval(simulateTabSwitch, Math.random() * 3000 + 5000);
+            }, 3000);
+
+            // Add a manual trigger for testing - press 'A' key to trigger AI detection
+            document.addEventListener('keydown', (e) => {
+                if (e.key.toLowerCase() === 'a' && !aiToolDetected) {
+                    console.log('Manual AI detection triggered!');
+                    showAIToolAlert();
+                }
+            });
+
+            // Add click event to window to simulate tab switching
+            document.addEventListener('click', (e) => {
+                // Only trigger if clicking outside the proctoring window
+                if (!e.target.closest('.realtime-proctoring-window')) {
+                    simulateTabSwitch();
+                }
+            });
+
+            // Add keyboard event to simulate tab switching
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Tab' || e.key === 'F12' || e.ctrlKey) {
+                    e.preventDefault();
+                    simulateTabSwitch();
+                }
+            });
+        }
+
+        // Initialize the proctoring demo when page loads
+        document.addEventListener('DOMContentLoaded', initProctoringDemo);
+    </script>
+
+</body>
+</html>
