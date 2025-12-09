@@ -22,9 +22,562 @@ At VeriFiHireAI, we believe true talent deserves a fair chance. In a world of re
 ### Backend
 - **Django 4.2.7** - Python web framework
 - **Django REST Framework 3.14.0** - API development
-- **PostgreSQL** - Relational database
+- **Django Channels** - WebSocket support for live interviews
+- **PostgreSQL 16** - Relational database
+- **Redis 7** - Pub/Sub and channel layer for WebSockets
 - **django-cors-headers 4.3.1** - CORS management
 - **python-decouple 3.8** - Environment variable management
+
+### Live Interview & Real-Time Communication
+- **WebRTC** - Peer-to-peer video/audio communication
+- **WebSockets (WSS)** - Real-time signaling and event broadcasting
+- **Django Channels** - WebSocket backend using Redis as channel layer
+- **coturn (STUN/TURN Server)** - NAT traversal for WebRTC connections
+
+### Infrastructure & DevOps
+- **Docker & Docker Compose** - Containerization and orchestration
+- **Nginx** - Reverse proxy and API gateway
+- **Gunicorn** - WSGI HTTP server for Django
+- **Daphne** - ASGI server for Django Channels
+
+---
+
+## System Architecture
+
+### High-Level Architecture Overview
+
+VeriFiHireAI is built as a **microservices-based, containerized architecture** using Docker Compose for orchestration. All services are defined in a single central `docker-compose.yml` file, ensuring easy deployment, scaling, and maintenance.
+
+### Service Components
+
+#### 1. Frontend Service (React)
+- **Purpose**: Candidate and HR dashboards, interview UI
+- **Technology**: React 19.2.0 with React Router
+- **Features**:
+  - Responsive web application
+  - Live interview interface (video, chat, code editor)
+  - Real-time WebRTC video/audio communication
+  - Assessment taking interface
+  - Dashboard for managing assessments and interviews
+
+#### 2. Backend API Service (Django REST)
+- **Purpose**: Core business logic and RESTful APIs
+- **Technology**: Django 4.2.7 with Django REST Framework
+- **Responsibilities**:
+  - User authentication and authorization
+  - Job posting and management
+  - Assessment creation and management
+  - Interview scheduling
+  - Report generation and analytics
+  - Data persistence in PostgreSQL
+
+#### 3. Live Interview & Signaling Service (Django Channels)
+- **Purpose**: Real-time WebRTC signaling and WebSocket communication
+- **Technology**: Django Channels with Redis channel layer
+- **Responsibilities**:
+  - WebSocket endpoint management (`wss://live.verifihireai.com`)
+  - WebRTC signaling (offer/answer/ICE candidate exchange)
+  - Interview room management and presence tracking
+  - Real-time event broadcasting (mute/unmute, screen share, join/leave)
+  - Proctoring event collection and forwarding
+
+#### 4. Proctoring Service (Optional Async Processor)
+- **Purpose**: Background processing of proctoring events and AI analysis
+- **Technology**: Python-based service
+- **Responsibilities**:
+  - Consumes events from Redis streams/queues
+  - AI/ML analysis of candidate behavior
+  - Rule engine processing for fraud detection
+  - Trust score calculation
+  - Writes processed results back to PostgreSQL
+  - Sends notifications and alerts
+
+#### 5. Redis Service
+- **Purpose**: Message broker and pub/sub system
+- **Technology**: Redis 7
+- **Use Cases**:
+  - Django Channels channel layer backend
+  - Pub/Sub for interview room events
+  - Buffer for proctoring events
+  - Session management
+  - Real-time event streaming
+
+#### 6. PostgreSQL Database
+- **Purpose**: Primary data store
+- **Technology**: PostgreSQL 16
+- **Stores**:
+  - User profiles and authentication data
+  - Job postings and descriptions
+  - Assessments and questions
+  - Interview sessions and records
+  - Candidate responses and scores
+  - Proctoring flags and trust scores
+  - Reports and analytics
+
+#### 7. STUN/TURN Server (coturn)
+- **Purpose**: WebRTC NAT traversal
+- **Technology**: coturn server
+- **Functionality**:
+  - STUN server for network discovery
+  - TURN server for relay when P2P fails
+  - Handles firewall and NAT traversal issues
+  - Ensures reliable WebRTC connections
+
+#### 8. Nginx Reverse Proxy
+- **Purpose**: API gateway and load balancer
+- **Technology**: Nginx
+- **Routing Configuration**:
+  - `https://app.verifihireai.com` → Frontend (React)
+  - `https://api.verifihireai.com` → Backend API (Django REST)
+  - `wss://live.verifihireai.com` → Live Interview Service (Django Channels)
+- **Features**:
+  - SSL/TLS termination
+  - Load balancing
+  - Request routing
+  - Static file serving
+
+### Architecture Diagram Flow
+
+```
+┌─────────────┐
+│   Client    │
+│  (Browser)  │
+└──────┬──────┘
+       │
+       │ HTTPS/WSS
+       │
+┌──────▼─────────────────────────────────────┐
+│           Nginx Gateway                     │
+│  (app/api/live.verifihireai.com)           │
+└──┬──────────────┬──────────────┬───────────┘
+   │              │              │
+   │              │              │
+┌──▼──┐    ┌──────▼─────┐   ┌───▼──────────┐
+│     │    │            │   │              │
+│React│    │  Django    │   │  Django      │
+│     │    │  REST API  │   │  Channels    │
+│App  │    │            │   │  (Signaling) │
+└─────┘    └──────┬─────┘   └───┬──────────┘
+                  │              │
+                  │              │
+         ┌────────▼──────────────▼────────┐
+         │         Redis                   │
+         │    (Pub/Sub & Channel Layer)    │
+         └────────┬────────────────────────┘
+                  │
+         ┌────────▼────────┐
+         │   PostgreSQL    │
+         │   (Database)    │
+         └─────────────────┘
+                  │
+         ┌────────▼────────┐
+         │  Proctoring     │
+         │  Service        │
+         │  (Background)   │
+         └─────────────────┘
+```
+
+### Network Architecture
+
+All services communicate through a **Docker bridge network** (`verifi_network`), allowing:
+- Service-to-service communication using service names
+- Isolated network environment
+- Secure internal communication
+- Easy scaling and container replacement
+
+### Data Flow Architecture
+
+#### Assessment Flow
+1. HR creates assessment via Frontend
+2. Frontend → Backend API (REST)
+3. Backend API → PostgreSQL (save)
+4. Candidate receives invitation
+5. Candidate takes assessment via Frontend
+6. Frontend → Backend API (submit responses)
+7. Proctoring events → Redis → Proctoring Service
+8. Results → PostgreSQL → Backend API → Frontend
+
+#### Live Interview Flow
+1. HR schedules interview → Backend API creates session
+2. Both parties join Frontend interview page
+3. Frontend → Live Interview Service (WebSocket connection)
+4. WebRTC signaling via WebSocket (offer/answer/ICE)
+5. Media stream established (P2P or via TURN)
+6. Proctoring events → Redis → Proctoring Service
+7. Session data → PostgreSQL
+8. Analytics → Backend API → Frontend
+
+---
+
+## Repository Structure (Monorepo)
+
+VeriFiHireAI follows a **monorepo structure** with all services and infrastructure defined in a single repository:
+
+```
+VeriFiHireAI/
+├── docker-compose.yml          # Global orchestration (main Docker configuration)
+├── .env                        # Global environment variables
+├── .gitignore                  # Git ignore rules
+├── README.md                   # Project overview
+├── newreadme.md               # Complete workflow documentation
+│
+├── frontend/                   # React web application
+│   ├── Dockerfile             # Frontend container build
+│   ├── package.json           # Node.js dependencies
+│   ├── public/                # Static assets
+│   └── src/                   # React source code
+│       ├── components/        # Reusable React components
+│       ├── pages/             # Page components
+│       ├── App.js             # Main application component
+│       └── index.js           # Entry point
+│
+├── backend-api/                # Django REST API
+│   ├── Dockerfile             # Backend API container build
+│   ├── manage.py              # Django management script
+│   ├── requirements.txt       # Python dependencies
+│   └── verifihire_backend/    # Django project
+│       ├── settings.py        # Django settings
+│       ├── urls.py            # URL routing
+│       ├── wsgi.py            # WSGI configuration
+│       └── api/               # API application
+│           ├── models.py      # Database models
+│           ├── views.py       # API views
+│           └── urls.py        # API URLs
+│
+├── live-interview/             # WebRTC + WebSockets signaling service
+│   ├── Dockerfile             # Live interview container build
+│   ├── requirements.txt       # Python dependencies
+│   ├── manage.py              # Django management script
+│   └── live_interview_app/    # Django Channels application
+│       ├── routing.py         # WebSocket routing
+│       ├── consumers.py       # WebSocket consumers
+│       └── asgi.py            # ASGI configuration
+│
+├── proctoring-service/         # Background proctoring processor
+│   ├── Dockerfile             # Proctoring service container build
+│   ├── requirements.txt       # Python dependencies
+│   └── src/                   # Proctoring service source
+│       ├── processors/        # Event processors
+│       ├── ai_models/         # AI/ML models
+│       └── rule_engine/       # Proctoring rules
+│
+├── nginx/                      # Nginx reverse proxy
+│   ├── Dockerfile             # Nginx container build
+│   └── nginx.conf             # Nginx configuration
+│
+└── infra/                      # Infrastructure components
+    ├── turn/                   # STUN/TURN server
+    │   ├── Dockerfile         # coturn container build
+    │   └── turnserver.conf    # TURN server configuration
+    └── db/                     # Database initialization
+        └── init.sql           # Optional DB initialization scripts
+```
+
+### Docker Compose Structure
+
+All services are orchestrated through a **single `docker-compose.yml`** file located at the project root. This central configuration:
+
+- Defines all services (frontend, backend-api, live-interview, proctoring, redis, postgres, nginx, turn)
+- Manages networking between services
+- Handles volumes and persistent data
+- Sets up dependencies and startup order
+- Configures environment variables from `.env` file
+
+### Service Communication
+
+Services communicate using Docker service names:
+- `backend-api` - Accessible at `http://backend-api:8000` within Docker network
+- `live_interview` - Accessible at `http://live_interview:8001` within Docker network
+- `redis` - Accessible at `redis://redis:6379`
+- `postgres` - Accessible at `postgresql://postgres:5432`
+
+---
+
+## Live Interview - Technical Architecture
+
+### WebRTC + WebSockets + Redis Integration
+
+#### Components Involved
+
+**Frontend (React)**
+- Uses WebRTC APIs (`RTCPeerConnection`, `getUserMedia`, `MediaStream`)
+- Connects to WebSocket endpoint: `wss://live.verifihireai.com/ws/interview/{room_id}/`
+- Handles video/audio capture and display
+- Manages WebRTC peer connection lifecycle
+
+**Signaling Service (Django Channels)**
+- Built with Django Channels using Redis as channel layer
+- WebSocket consumer handling interview rooms
+- Responsibilities:
+  - Notify participants when joining/leaving rooms
+  - Exchange WebRTC signaling messages (offer, answer, ICE candidates)
+  - Broadcast room events (mute/unmute, screen share, chat messages)
+  - Route proctoring events to Redis for processing
+
+**Redis Channel Layer**
+- Acts as backend for Django Channels
+- Pub/Sub system for room events
+- Stream/queue buffer for proctoring events
+- Ensures scalable WebSocket connections
+
+**STUN/TURN Server**
+- WebRTC configuration uses:
+  - STUN servers for network discovery
+  - TURN servers for relay when P2P fails
+- Hosted as Docker container or external service
+- Handles NAT traversal and firewall issues
+
+#### Live Interview Lifecycle
+
+1. **Interview Scheduling**
+   - HR schedules interview via Dashboard
+   - Backend API creates `InterviewSession` record with unique `room_id`
+   - Database stores session metadata
+
+2. **Participant Joining**
+   - HR and candidate receive interview link: `https://app.verifihireai.com/interview/{room_id}`
+   - Both parties open the link in browser
+   - Frontend React application loads interview interface
+
+3. **WebSocket Connection**
+   - Frontend connects to: `wss://live.verifihireai.com/ws/interview/{room_id}/`
+   - Django Channels consumer joins participants to Redis-backed room group
+   - Connection established and acknowledged
+
+4. **Media Capture**
+   - Frontend requests camera/mic permissions via `getUserMedia()`
+   - Media streams captured and prepared for WebRTC
+   - Local preview displayed to user
+
+5. **WebRTC Signaling**
+   - One participant creates WebRTC offer
+   - Offer sent via WebSocket to signaling service
+   - Signaling service broadcasts to other participant(s)
+   - Answer generated and exchanged
+   - ICE candidates exchanged through WebSocket
+
+6. **Media Stream Establishment**
+   - WebRTC peer connection established (P2P or via TURN)
+   - Video/audio streams flow between participants
+   - Media takes optimal path (direct or relayed)
+
+7. **Proctoring Event Collection**
+   - Frontend periodically sends telemetry:
+     - Tab switch events
+     - Browser visibility changes
+     - Clipboard events
+     - Keyboard/mouse activity
+   - Events sent to signaling service via WebSocket
+   - Signaling service publishes to Redis streams
+   - Optional: Face detection snapshots and audio analysis
+
+8. **Background Processing**
+   - Proctoring service consumes events from Redis
+   - AI/ML analysis performed
+   - Rule engine evaluates behavior
+   - Trust score calculated
+   - Results written to PostgreSQL
+
+9. **Session Management**
+   - All events logged to database
+   - Session recording stored (if enabled)
+   - Analytics aggregated
+   - Report generated for HR review
+
+### Proctoring Event Flow
+
+```
+Frontend (Browser)
+    │
+    │ WebSocket Event
+    │ (tab switch, visibility, etc.)
+    ▼
+Signaling Service (Django Channels)
+    │
+    │ Publish to Redis Stream
+    ▼
+Redis Pub/Sub / Streams
+    │
+    │ Consume Events
+    ▼
+Proctoring Service
+    │
+    │ AI Analysis + Rule Engine
+    ▼
+PostgreSQL
+    │
+    │ Query Results
+    ▼
+Backend API
+    │
+    │ REST Response
+    ▼
+Frontend Dashboard (HR View)
+```
+
+---
+
+## Docker Architecture
+
+### Centralized Docker Compose Configuration
+
+All infrastructure is defined in a **single `docker-compose.yml`** at the project root, providing:
+
+- **Unified orchestration** - All services start/stop together
+- **Centralized networking** - Single Docker network for all services
+- **Shared environment variables** - Single `.env` file for configuration
+- **Volume management** - Persistent data handling
+- **Service dependencies** - Automatic startup ordering
+- **Easy deployment** - Single command to start entire stack
+
+### Service Definitions
+
+**Nginx Service**
+- Exposes ports 80 (HTTP) and 443 (HTTPS)
+- Routes traffic to appropriate backend services
+- Terminates SSL/TLS
+- Serves static files
+- Depends on: frontend, backend-api, live_interview
+
+**Frontend Service**
+- React application containerized
+- Serves static assets
+- Connects to backend APIs
+- Uses environment variables for API endpoints
+
+**Backend API Service**
+- Django REST API with Gunicorn
+- Runs database migrations on startup
+- Connects to PostgreSQL
+- Exposes port 8000 internally
+
+**Live Interview Service**
+- Django Channels with Daphne ASGI server
+- Handles WebSocket connections
+- Connects to Redis for channel layer
+- Exposes port 8001 internally
+
+**Proctoring Service**
+- Background processing service
+- Consumes from Redis streams
+- Writes results to PostgreSQL
+- Optional service (can be enabled/disabled)
+
+**Redis Service**
+- Message broker and pub/sub
+- Channel layer backend
+- Exposes port 6379 internally
+- Persistent volumes for data
+
+**PostgreSQL Service**
+- Primary database
+- Persistent volume for data
+- Initialization scripts support
+- Exposes port 5432 internally
+
+**TURN Service**
+- coturn STUN/TURN server
+- Handles WebRTC NAT traversal
+- Exposes ports 3478 (UDP/TCP)
+- Optional service (can use external TURN)
+
+### Network Architecture
+
+All services are connected through a **Docker bridge network** (`verifi_network`):
+
+- **Service discovery** - Services communicate using service names
+- **Isolation** - Internal network not exposed to host
+- **Security** - Only Nginx exposed to external traffic
+- **Scalability** - Easy to add more instances of services
+
+### Volume Management
+
+**Persistent Volumes:**
+- `postgres_data` - PostgreSQL database files
+- Redis data (optional persistence)
+- Static files and media (if served from containers)
+
+**Bind Mounts:**
+- Nginx configuration
+- SSL certificates
+- Development code (for hot-reload in development)
+
+### Environment Configuration
+
+All services read configuration from a **central `.env` file**:
+
+- Database credentials (PostgreSQL)
+- Redis connection URL
+- Django settings (SECRET_KEY, DEBUG, ALLOWED_HOSTS)
+- TURN server credentials
+- API endpoints for frontend
+- Service-specific settings
+
+This ensures:
+- **No hardcoding** of configuration
+- **Easy environment switching** (dev/staging/prod)
+- **Security** - Secrets managed externally
+- **Consistency** - Same configuration source for all services
+
+---
+
+## Service Boundaries & Responsibilities
+
+### Clear Separation of Concerns
+
+Each service has well-defined responsibilities to ensure maintainability and scalability:
+
+**Backend API (Django REST)**
+- ✅ All REST API endpoints
+- ✅ Business logic and data validation
+- ✅ Database operations (CRUD)
+- ✅ Authentication and authorization
+- ✅ Report generation
+- ❌ No WebSocket/WebRTC logic (except notifications)
+
+**Live Interview Service (Django Channels)**
+- ✅ All WebSocket connections
+- ✅ WebRTC signaling coordination
+- ✅ Room management and presence tracking
+- ✅ Real-time event broadcasting
+- ✅ Event collection and forwarding to Redis
+- ❌ No business logic (delegates to Backend API)
+
+**Proctoring Service**
+- ✅ Background task processing
+- ✅ AI/ML model inference
+- ✅ Rule engine execution
+- ✅ Trust score calculation
+- ✅ Event aggregation
+- ❌ No direct API endpoints (writes to database)
+
+**Frontend (React)**
+- ✅ User interface rendering
+- ✅ User interaction handling
+- ✅ WebRTC peer connection management
+- ✅ WebSocket client connection
+- ✅ REST API client calls
+- ❌ No business logic (delegates to APIs)
+
+### Inter-Service Communication
+
+**Synchronous Communication (REST)**
+- Frontend ↔ Backend API (HTTPS)
+- Service-to-service API calls (HTTP within Docker network)
+
+**Asynchronous Communication (WebSockets)**
+- Frontend ↔ Live Interview Service (WSS)
+- Real-time bidirectional messaging
+
+**Event-Driven Communication (Redis)**
+- Live Interview Service → Redis → Proctoring Service
+- Pub/Sub for room events
+- Streams/Queues for proctoring processing
+
+**Database Access**
+- Backend API → PostgreSQL (primary access)
+- Proctoring Service → PostgreSQL (write results)
+- Live Interview Service → PostgreSQL (read session data)
 
 ---
 
